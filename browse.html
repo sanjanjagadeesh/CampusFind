@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .browse-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0;
+        }
+
+        .filters input, .filters select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .item-type {
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+            color: #173b67;
+        }
+
+        .item-description {
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .item-card-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .claim-button-inline {
+            background: #087f5b;
+            color: #ffffff;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        .claim-button-inline:hover {
+            background: #066649;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 8px 14px;
+            font-size: 13px;
+        }
+
+        #message {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusFind</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Items</a>
+        <a href="report-lost.html">Report Lost</a>
+        <a href="report-found.html">Report Found</a>
+        <a href="profile.html" hidden>Profile</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="admin.html" hidden>Admin Panel</a>
+    </nav>
+</header>
+
+<main class="browse-container">
+    <h2>Browse Lost &amp; Found Items</h2>
+    <p>Search for items reported by students on campus.</p>
+
+    <div class="filters">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search name, place, brand or description"
+        >
+
+        <select id="typeFilter" aria-label="Filter by item type">
+            <option value="all">All Items</option>
+            <option value="lost">Lost Items</option>
+            <option value="found">Found Items</option>
+        </select>
+
+        <select id="categoryFilter" aria-label="Filter by category">
+            <option value="all">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="ID Card">ID Card</option>
+            <option value="Books">Books</option>
+            <option value="Wallet">Wallet</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <p id="message" role="status">Loading items...</p>
+
+    <section id="itemsContainer" class="items-grid"></section>
+</main>
+
+<script type="module" src="js/browse.js"></script>
+
+</body>
+</html>

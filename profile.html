@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile &amp; Account Settings | CampusFind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CampusFind</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse Items</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="report-lost.html">Report Lost</a>
+      <a href="report-found.html">Report Found</a>
+      <a id="adminNavLink" href="admin.html" hidden>Admin Panel</a>
+      <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="profile-container">
+    <section class="card">
+      <div class="section-header">
+        <div>
+          <h2>My Profile &amp; Account Settings</h2>
+          <p class="muted-text">Manage your personal details, contact information, and account security.</p>
+        </div>
+        <button id="editProfileBtn" type="button">Edit Profile</button>
+      </div>
+
+      <p id="profileMessage" class="status-banner" role="status" hidden></p>
+
+      <div id="profileView" class="profile-details-grid">
+        <div class="profile-field">
+          <span class="profile-label">Full Name</span>
+          <span id="viewFullName" class="profile-value">-</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Student ID</span>
+          <span id="viewStudentId" class="profile-value">Not provided</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Registered Email</span>
+          <span id="viewEmail" class="profile-value">-</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Phone Number</span>
+          <span id="viewPhone" class="profile-value">Not provided</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Department</span>
+          <span id="viewDepartment" class="profile-value">Not provided</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Course</span>
+          <span id="viewCourse" class="profile-value">Not provided</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Account Role</span>
+          <span id="viewRole" class="profile-value">-</span>
+        </div>
+        <div class="profile-field">
+          <span class="profile-label">Member Since</span>
+          <span id="viewCreatedAt" class="profile-value">-</span>
+        </div>
+      </div>
+
+      <form id="editProfileForm" class="profile-edit-form" hidden novalidate>
+        <h3>Edit Basic Information</h3>
+
+        <label for="editFullName">Full Name</label>
+        <input type="text" id="editFullName" maxlength="80" required placeholder="Enter your full name">
+        <span class="field-error" id="editFullNameError" aria-live="polite"></span>
+
+        <label for="editStudentId">Student ID</label>
+        <input type="text" id="editStudentId" maxlength="30" placeholder="Example: 4VP25CD043">
+        <span class="field-error" id="editStudentIdError" aria-live="polite"></span>
+
+        <label for="editPhone">Phone Number (Optional)</label>
+        <input type="tel" id="editPhone" maxlength="20" placeholder="Example: +91 9876543210">
+        <span class="field-error" id="editPhoneError" aria-live="polite"></span>
+
+        <label for="editDepartment">Department (Optional)</label>
+        <input type="text" id="editDepartment" maxlength="80" placeholder="Example: Computer Science">
+        <span class="field-error" id="editDepartmentError" aria-live="polite"></span>
+
+        <label for="editCourse">Course (Optional)</label>
+        <input type="text" id="editCourse" maxlength="80" placeholder="Example: B.E.">
+        <span class="field-error" id="editCourseError" aria-live="polite"></span>
+
+        <label for="readonlyEmail">Registered Email (Managed via Email Settings below)</label>
+        <input type="email" id="readonlyEmail" disabled>
+
+        <div class="form-actions">
+          <button id="saveProfileBtn" type="submit">Save Changes</button>
+          <button id="cancelProfileBtn" type="button" class="btn-outline">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="settings-grid">
+      <section class="card">
+        <h3>Change Password</h3>
+        <p class="muted-text">Use a strong password of at least 8 characters.</p>
+
+        <form id="changePasswordForm" class="inline-form" novalidate>
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" required placeholder="Enter your current password">
+          <span class="field-error" id="currentPasswordError" aria-live="polite"></span>
+
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" minlength="8" required placeholder="Enter new password (min 8 chars)">
+          <span class="field-error" id="newPasswordError" aria-live="polite"></span>
+
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input type="password" id="confirmNewPassword" minlength="8" required placeholder="Confirm new password">
+          <span class="field-error" id="confirmNewPasswordError" aria-live="polite"></span>
+
+          <button id="changePasswordBtn" type="submit">Update Password</button>
+          <p id="passwordMessage" class="status-banner" role="status" hidden></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>Change Registered Email</h3>
+        <p class="muted-text">Email updates require confirmation via a link sent by Supabase.</p>
+
+        <form id="changeEmailForm" class="inline-form" novalidate>
+          <label for="newEmail">New Email Address</label>
+          <input type="email" id="newEmail" required placeholder="Enter your new college email">
+          <span class="field-error" id="newEmailError" aria-live="polite"></span>
+
+          <button id="changeEmailBtn" type="submit">Send Email Change Confirmation</button>
+          <p id="emailMessage" class="status-banner" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/profile.js"></script>
+</body>
+</html>

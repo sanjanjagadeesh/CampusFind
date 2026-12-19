@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>CampusFind</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Items</a>
+        <a href="report-lost.html">Report Lost</a>
+        <a href="report-found.html">Report Found</a>
+        <a href="profile.html">Profile</a>
+        <a id="adminNavLink" href="admin.html" hidden>Admin Panel</a>
+        <button id="logoutBtn" type="button">Logout</button>
+    </nav>
+</header>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome card">
+        <h2>Student Dashboard</h2>
+        <p id="welcomeMessage">Loading your profile...</p>
+        <div class="profile-grid">
+            <p><strong>Name:</strong> <span id="profileName">-</span></p>
+            <p><strong>Email:</strong> <span id="userEmail">-</span></p>
+            <p id="studentIdRow" hidden><strong>Student ID:</strong> <span id="profileStudentId">-</span></p>
+            <p id="phoneRow" hidden><strong>Phone:</strong> <span id="profilePhone">-</span></p>
+            <p id="departmentRow" hidden><strong>Department:</strong> <span id="profileDepartment">-</span></p>
+            <p><strong>Account Role:</strong> <span id="profileRole">-</span></p>
+        </div>
+        <p class="mt-20">
+            <a class="btn" href="profile.html">Edit Profile &amp; Settings</a>
+        </p>
+    </section>
+
+    <section class="dashboard-stats">
+
+        <article class="dashboard-card">
+            <h3>My Lost Items</h3>
+            <p id="lostCount">0</p>
+        </article>
+
+        <article class="dashboard-card">
+            <h3>My Found Items</h3>
+            <p id="foundCount">0</p>
+        </article>
+
+        <article class="dashboard-card">
+            <h3>My Claims</h3>
+            <p id="claimCount">0</p>
+        </article>
+
+    </section>
+
+    <section class="dashboard-actions">
+        <h2>Quick Actions</h2>
+
+        <a class="btn" href="report-lost.html">Report a Lost Item</a>
+        <a class="btn" href="report-found.html">Report a Found Item</a>
+        <a class="btn" href="browse.html">Browse Items</a>
+        <a class="btn" href="profile.html">My Profile</a>
+        <a id="adminQuickAction" class="btn" href="admin.html" hidden>Admin Panel</a>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>My Reported Items</h2>
+        <div id="myItems">
+            Loading your items...
+        </div>
+    </section>
+
+    <section class="dashboard-section">
+        <h2>My Claims</h2>
+        <div id="myClaims">
+            Loading your claims...
+        </div>
+    </section>
+
+    <p id="dashboardMessage" role="status"></p>
+
+</main>
+
+<script type="module" src="js/dashboard.js"></script>
+
+</body>
+</html>

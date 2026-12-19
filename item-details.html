@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .details-container {
+            max-width: 750px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .details-card {
+            background: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+
+        .details-card p {
+            margin: 15px 0;
+        }
+
+        .claim-button {
+            display: inline-block;
+            padding: 12px 22px;
+            background: #087f5b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-weight: 600;
+        }
+
+        .claim-button:hover {
+            background: #066649;
+            color: white;
+        }
+
+        #message {
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusFind</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Items</a>
+        <a href="report-lost.html">Report Lost</a>
+        <a href="report-found.html">Report Found</a>
+        <a href="profile.html" hidden>Profile</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+        <a href="admin.html" hidden>Admin Panel</a>
+    </nav>
+</header>
+
+<main class="details-container">
+
+    <h2>Item Details</h2>
+
+    <p id="message" role="status">Loading item details...</p>
+
+    <section id="itemDetails" class="details-card" hidden>
+        <img id="itemPhoto" alt="" hidden>
+
+        <h3 id="itemName"></h3>
+
+        <p><strong>Type:</strong> <span id="itemType"></span></p>
+        <p><strong>Category:</strong> <span id="itemCategory"></span></p>
+        <p><strong>Description:</strong> <span id="itemDescription"></span></p>
+        <p id="brandRow" hidden><strong>Brand:</strong> <span id="itemBrand"></span></p>
+        <p id="colourRow" hidden><strong>Colour:</strong> <span id="itemColour"></span></p>
+        <p><strong>Location:</strong> <span id="itemLocation"></span></p>
+        <p><strong>Date:</strong> <span id="itemDate"></span></p>
+        <p id="timeRow" hidden><strong>Approximate time:</strong> <span id="itemTime"></span></p>
+        <p><strong>Status:</strong> <span id="itemStatus"></span></p>
+
+        <a id="claimButton" class="claim-button" href="claim.html">
+            Claim This Item
+        </a>
+    </section>
+
+</main>
+
+<script type="module" src="js/item-details.js"></script>
+
+</body>
+</html>

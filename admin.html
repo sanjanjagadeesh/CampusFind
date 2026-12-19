@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | CampusFind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>CampusFind Admin Panel</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse Items</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <button id="adminLogoutBtn" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="admin-container">
+    <section>
+      <h2>Administrator Dashboard</h2>
+      <p>Review reported items, verify ownership claims, and manage item statuses.</p>
+      <p id="adminUser"></p>
+      <p id="adminMessage" role="status"></p>
+    </section>
+
+    <div id="adminSections" hidden>
+      <section class="dashboard-stats" aria-label="Admin Summary Statistics">
+        <article class="dashboard-card">
+          <h3>Total Items</h3>
+          <p id="adminTotalItems">0</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Active Items</h3>
+          <p id="adminActiveItems">0</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Pending Claims</h3>
+          <p id="adminPendingClaims">0</p>
+        </article>
+        <article class="dashboard-card">
+          <h3>Returned Items</h3>
+          <p id="adminReturnedItems">0</p>
+        </article>
+      </section>
+
+      <section>
+        <h2>Reported Items</h2>
+        <div id="adminItems">
+          Loading reported items...
+        </div>
+      </section>
+
+      <section>
+        <h2>Ownership Claims</h2>
+        <div id="adminClaims">
+          Loading ownership claims...
+        </div>
+      </section>
+
+      <section>
+        <h2>Recent Audit Logs</h2>
+        <div id="adminAuditLogs">
+          Loading audit logs...
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

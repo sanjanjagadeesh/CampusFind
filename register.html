@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind | Register</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eff6ff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: #263445;
+}
+
+.register-box {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    text-align: center;
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 17px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.auth-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-message.error {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.auth-message.success {
+    background: #d1e7dd;
+    color: #146c43;
+}
+
+.auth-message.info {
+    background: #e8f2fc;
+    color: #173b67;
+}
+
+.links {
+    text-align: center;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-box">
+
+    <div class="logo">CampusFind</div>
+
+    <h2>Create Your Account</h2>
+
+    <p class="subtitle">
+        Join your campus lost and found community
+    </p>
+
+    <form id="registerForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label for="studentId">Student ID</label>
+        <input type="text" id="studentId" placeholder="Enter your student ID" required>
+
+        <label for="email">College Email</label>
+        <input type="email" id="email" placeholder="Enter your college email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password (min 8 chars)" minlength="8" required>
+
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p id="message" class="auth-message" role="status" hidden></p>
+
+    <div class="links">
+        Already have an account?
+        <a href="login.html">Login here</a>
+    </div>
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+</div>
+<script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

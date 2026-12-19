@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Lost Item | CampusFind</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <h1>CampusFind</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="browse.html">Browse Items</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="report-found.html">Report Found</a>
+      <a href="admin.html" hidden>Admin Panel</a>
+      <button id="logoutBtn" type="button" hidden>Logout</button>
+    </nav>
+  </header>
+
+  <main class="form-container">
+    <h2>Report a Lost Item</h2>
+    <p>Provide clear, accurate details about the item you have lost.</p>
+
+    <form id="reportLostForm" novalidate>
+      <label for="itemType">Report Type</label>
+      <select id="itemType" required>
+        <option value="lost" selected>Lost Item</option>
+        <option value="found">Found Item</option>
+      </select>
+      <span class="field-error" id="itemTypeError" aria-live="polite"></span>
+
+      <label for="title">Item Name</label>
+      <input type="text" id="title" maxlength="80" required placeholder="Example: Black Wildcraft Wallet">
+      <span class="field-error" id="titleError" aria-live="polite"></span>
+
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option value="Electronics">Electronics</option>
+        <option value="ID Card">ID Card</option>
+        <option value="Books">Books</option>
+        <option value="Wallet">Wallet</option>
+        <option value="Clothing">Clothing</option>
+        <option value="Other">Other</option>
+      </select>
+      <span class="field-error" id="categoryError" aria-live="polite"></span>
+
+      <label for="description">Description</label>
+      <textarea id="description" maxlength="1500" required placeholder="Describe your lost item (colour, model, distinguishing details)"></textarea>
+      <span class="field-error" id="descriptionError" aria-live="polite"></span>
+
+      <label for="brand">Brand (Optional)</label>
+      <input type="text" id="brand" maxlength="50" placeholder="Example: Samsung">
+      <span class="field-error" id="brandError" aria-live="polite"></span>
+
+      <label for="colour">Colour (Optional)</label>
+      <input type="text" id="colour" maxlength="30" placeholder="Example: Black">
+      <span class="field-error" id="colourError" aria-live="polite"></span>
+
+      <label for="location">Last Seen Location</label>
+      <input type="text" id="location" maxlength="100" required placeholder="Example: College library, Canteen, CS Lab 2">
+      <span class="field-error" id="locationError" aria-live="polite"></span>
+
+      <label for="date">Date Lost</label>
+      <input type="date" id="date" min="2020-01-01" required>
+      <span class="field-error" id="dateError" aria-live="polite"></span>
+
+      <label for="approximateTime">Approximate Time Lost</label>
+      <input type="time" id="approximateTime" required>
+      <span class="field-error" id="approximateTimeError" aria-live="polite"></span>
+
+      <label for="photo">Item Photo (Optional, JPG/PNG/WebP up to 5 MB)</label>
+      <input type="file" id="photo" accept="image/png,image/jpeg,image/webp">
+      <span class="field-error" id="photoError" aria-live="polite"></span>
+
+      <button type="submit">Submit Lost Item Report</button>
+      <p id="message" role="status"></p>
+    </form>
+  </main>
+
+  <script type="module" src="js/report-lost.js"></script>
+</body>
+</html>

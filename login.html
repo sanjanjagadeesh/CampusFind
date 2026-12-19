@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusFind | Login</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #eff6ff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #263445;
+}
+
+.login-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 36px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+h2 {
+    text-align: center;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin-bottom: 18px;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover { background: #1d4ed8; }
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.link-btn {
+    background: none;
+    color: #2563eb;
+    padding: 6px 0;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.link-btn:hover {
+    background: none;
+    text-decoration: underline;
+}
+
+.secondary-btn {
+    background: #173b67;
+    padding: 11px;
+    font-size: 14px;
+}
+
+.secondary-btn:hover {
+    background: #102b4c;
+}
+
+input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.auth-message {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-message.error {
+    background: #f8d7da;
+    color: #842029;
+}
+
+.auth-message.success {
+    background: #d1e7dd;
+    color: #146c43;
+}
+
+.auth-message.info {
+    background: #e8f2fc;
+    color: #173b67;
+}
+
+.resend-box {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.links {
+    text-align: center;
+    margin-top: 20px;
+    line-height: 2;
+}
+
+a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.back {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="logo">CampusFind</div>
+
+    <h2>Welcome Back!</h2>
+
+    <p class="subtitle">
+        Login to your campus account
+    </p>
+
+    <form id="loginForm">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+
+        <button type="submit">Login</button>
+
+    </form>
+
+    <div id="resetPasswordSection" class="resend-box" hidden>
+        <form id="resetPasswordForm">
+            <label for="newPassword">New Password</label>
+            <input type="password" id="newPassword" placeholder="Enter new password (min 8 chars)" minlength="8" required>
+
+            <label for="confirmNewPassword">Confirm New Password</label>
+            <input type="password" id="confirmNewPassword" placeholder="Confirm new password" minlength="8" required>
+
+            <button id="updatePasswordBtn" type="submit" class="secondary-btn">Update Password</button>
+        </form>
+    </div>
+
+    <p id="message" class="auth-message" role="status" hidden></p>
+
+    <button id="toggleForgotBtn" type="button" class="link-btn">
+        Forgot your password?
+    </button>
+
+    <div id="forgotSection" class="resend-box" hidden>
+        <label for="forgotEmail">Registered Email</label>
+        <input type="email" id="forgotEmail" placeholder="Enter your registered email">
+        <button id="forgotBtn" type="button" class="secondary-btn">Send Password Reset Link</button>
+    </div>
+
+    <button id="toggleResendBtn" type="button" class="link-btn">
+        Need a new email confirmation link?
+    </button>
+
+    <div id="resendSection" class="resend-box" hidden>
+        <label for="resendEmail">Registered Email</label>
+        <input type="email" id="resendEmail" placeholder="Enter your registered email">
+        <button id="resendBtn" type="button" class="secondary-btn">Resend Confirmation Email</button>
+    </div>
+
+    <div class="links">
+        Don't have an account?
+        <a href="register.html">Register here</a>
+    </div>
+
+    <a class="back" href="index.html">← Back to Home</a>
+
+</div>
+
+<script type="module" src="js/auth.js"></script>
+
+</body>
+</html>

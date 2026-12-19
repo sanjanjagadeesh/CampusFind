@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Item | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .claim-container {
+            max-width: 650px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .claim-form {
+            background: white;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+
+        .claim-form label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .claim-form input,
+        .claim-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .claim-form textarea {
+            min-height: 90px;
+        }
+
+        .claim-form button {
+            margin-top: 22px;
+            padding: 12px 22px;
+            background: #087f5b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+
+        .notice {
+            background: #f1f5f9;
+            padding: 14px;
+            border-radius: 8px;
+            margin: 18px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>CampusFind</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="browse.html">Browse Items</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="admin.html" hidden>Admin Panel</a>
+        <button id="logoutBtn" type="button" hidden>Logout</button>
+    </nav>
+</header>
+
+<main class="claim-container">
+
+    <h2>Claim Your Belonging</h2>
+
+    <p>
+        Provide accurate information to help us verify that
+        the item belongs to you.
+    </p>
+
+    <p id="claimItem"></p>
+
+    <div class="notice">
+        <strong>Important:</strong>
+        Your claim will be reviewed by an administrator. Submitting a claim
+        does not automatically establish ownership.
+    </div>
+
+    <form id="claimForm" class="claim-form">
+
+        <input type="hidden" id="itemId">
+
+        <label for="itemDescription">
+            1. Describe your item in detail
+        </label>
+        <textarea
+            id="itemDescription"
+            required
+            placeholder="Describe the item's appearance and identifying features"></textarea>
+
+        <label for="uniqueDetails">
+            2. What unique features does your item have?
+        </label>
+        <textarea
+            id="uniqueDetails"
+            required
+            placeholder="Mention scratches, stickers, marks or other unique features"></textarea>
+
+        <label for="contents">
+            3. What was inside or attached to the item?
+        </label>
+        <textarea
+            id="contents"
+            required
+            placeholder="Mention details that only the actual owner would know"></textarea>
+
+        <label for="purchaseDetails">
+            4. When and where did you last have the item?
+        </label>
+        <textarea
+            id="purchaseDetails"
+            required
+            placeholder="Provide approximate date, time and location"></textarea>
+
+        <label for="proof">
+            5. Additional ownership evidence (optional)
+        </label>
+        <textarea
+            id="proof"
+            placeholder="Mention any additional evidence you can provide"></textarea>
+
+        <button type="submit">Submit Claim</button>
+
+        <p id="message" role="status"></p>
+
+        <p id="postSubmitActions" hidden>
+            <a class="btn" href="dashboard.html">Go to Dashboard</a>
+        </p>
+
+    </form>
+
+</main>
+
+<script type="module" src="js/claims.js"></script>
+
+</body>
+</html>
